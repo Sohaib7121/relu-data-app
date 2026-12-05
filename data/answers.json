@@ -1,0 +1,56 @@
+{
+  "disney": [
+    {
+      "id": "i",
+      "question": "How many total cruises are there for the Pacific as a destination?",
+      "answer": "78"
+    },
+    {
+      "id": "ii",
+      "question": "How many total cruises are there?",
+      "answer": "861"
+    },
+    {
+      "id": "iii",
+      "question": "How many holiday cruises are there?",
+      "answer": "158"
+    },
+    {
+      "id": "iv",
+      "question": "How many cruises offer more than 2 dates for booking?",
+      "answer": "58"
+    },
+    {
+      "id": "v",
+      "question": "How many cruises do Miami and London have as departure ports?",
+      "answer": "0"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "i",
+      "question": "How many total ingredients are there?",
+      "answer": "2,546"
+    },
+    {
+      "id": "ii",
+      "question": "How many total finished products are there?",
+      "answer": "862"
+    },
+    {
+      "id": "iii",
+      "question": "How many companies have herbs and spices?",
+      "answer": "24"
+    },
+    {
+      "id": "iv",
+      "question": "How many companies have physical delivery formats?",
+      "answer": "62"
+    },
+    {
+      "id": "v",
+      "question": "How many companies are in Cognitive & Mental Health?",
+      "answer": "62"
+    }
+  ]
+}
