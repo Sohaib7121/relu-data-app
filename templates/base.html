@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Relu Data App{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="{{ url_for('index') }}">
+                <span class="brand-mark">R</span>
+                <span class="brand-text">
+                    <strong>Relu Data App</strong>
+                    <small>Hiring Challenge · Bonus</small>
+                </span>
+            </a>
+            <nav class="site-nav">
+                <a href="{{ url_for('index') }}" class="{% if active == 'home' %}is-active{% endif %}">Home</a>
+                <a href="{{ url_for('disney') }}" class="{% if active == 'disney' %}is-active{% endif %}">Disney Cruises</a>
+                <a href="{{ url_for('ingredients') }}" class="{% if active == 'ingredients' %}is-active{% endif %}">Ingredients Network</a>
+            </nav>
+        </div>
+    </header>
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="shell">
+            <p>Relu Consultancy Hiring Challenge · Data Extraction Engineer · Bonus web application</p>
+        </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

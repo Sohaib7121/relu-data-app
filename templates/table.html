@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} · Relu Data App{% endblock %}
+{% block content %}
+<section class="shell table-hero">
+    <p class="eyebrow">{{ dataset_name }}</p>
+    <div class="table-hero-row">
+        <div>
+            <h1>{{ page_title }}</h1>
+            <p class="lede">{{ intro }}</p>
+        </div>
+        <div class="table-actions">
+            <div class="count-chip">
+                <strong id="row-count">{{ count }}</strong>
+                <span>{{ unit }}</span>
+            </div>
+            <a class="button button-ghost" href="{{ download_url }}">Download CSV</a>
+        </div>
+    </div>
+</section>
+<section class="shell table-wrap">
+    <div class="table-panel">
+        <table id="dataset-table" class="dataset-table display nowrap" data-row-count="{{ count }}">
+            <thead>
+                <tr>
+                    {% for column in columns %}
+                    <th>{{ labels[column] }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    {% for column in columns %}
+                    <td>
+                        {% set value = record[column] %}
+                        {% if value and column in link_columns and value != 'Not Available' %}
+                            {% if '@' in value and not value.startswith('http') %}
+                                <a href="mailto:{{ value }}">{{ value }}</a>
+                            {% else %}
+                                <a href="{{ value }}" target="_blank" rel="noopener">{{ value }}</a>
+                            {% endif %}
+                        {% elif value %}
+                            <span class="cell-text" title="{{ value }}">{{ value }}</span>
+                        {% else %}
+                            <span class="empty">—</span>
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='table.js') }}"></script>
+{% endblock %}

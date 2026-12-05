@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Relu Data App{% endblock %}
+{% block content %}
+<section class="hero shell">
+    <p class="eyebrow">Bonus challenge</p>
+    <h1>Cleaned cruise and supplier data, ready to explore.</h1>
+    <p class="lede">This app presents the two datasets collected for the Relu Consultancy hiring challenge, along with the five required answers for each objective.</p>
+    <div class="stat-row">
+        <article class="stat-card">
+            <span class="stat-value">{{ disney_count }}</span>
+            <span class="stat-label">Disney cruise itineraries</span>
+            <a class="text-link" href="{{ url_for('disney') }}">Open table</a>
+        </article>
+        <article class="stat-card">
+            <span class="stat-value">{{ ingredients_count }}</span>
+            <span class="stat-label">Ingredients Network companies</span>
+            <a class="text-link" href="{{ url_for('ingredients') }}">Open table</a>
+        </article>
+    </div>
+</section>
+
+<section class="shell answers-section">
+    <div class="section-heading">
+        <h2>Challenge answers</h2>
+        <p>The counts below match the cleaned datasets and the figures entered in the submission form.</p>
+    </div>
+    <div class="answers-grid">
+        <article class="panel">
+            <header class="panel-header">
+                <h3>Objective 1 · Disney Cruise</h3>
+                <span class="pill">{{ disney_count }} itineraries</span>
+            </header>
+            <ol class="answer-list">
+                {% for item in answers.disney %}
+                <li>
+                    <span class="q-id">({{ item.id }})</span>
+                    <div>
+                        <p class="question">{{ item.question }}</p>
+                        <p class="answer">{{ item.answer }}</p>
+                    </div>
+                </li>
+                {% endfor %}
+            </ol>
+        </article>
+        <article class="panel">
+            <header class="panel-header">
+                <h3>Objective 2 · Ingredients Network</h3>
+                <span class="pill">{{ ingredients_count }} companies</span>
+            </header>
+            <ol class="answer-list">
+                {% for item in answers.ingredients %}
+                <li>
+                    <span class="q-id">({{ item.id }})</span>
+                    <div>
+                        <p class="question">{{ item.question }}</p>
+                        <p class="answer">{{ item.answer }}</p>
+                    </div>
+                </li>
+                {% endfor %}
+            </ol>
+        </article>
+    </div>
+</section>
+
+<section class="shell datasets-section">
+    <div class="section-heading">
+        <h2>Datasets</h2>
+        <p>Each table supports search, column sorting, and pagination.</p>
+    </div>
+    <div class="dataset-grid">
+        <article class="dataset-card">
+            <h3>Disney Cruise Line</h3>
+            <p>Itineraries from disneycruise.disney.go.com, including ship, departure port, destination, dates, prices, and booking links.</p>
+            <p class="muted">{{ disney_count }} rows in the cleaned CSV</p>
+            <a class="button" href="{{ url_for('disney') }}">View Disney table</a>
+        </article>
+        <article class="dataset-card">
+            <h3>Ingredients Network</h3>
+            <p>Supplier companies from ingredientsnetwork.com, including description, markets, categories, events, and contact details.</p>
+            <p class="muted">{{ ingredients_count }} rows in the cleaned CSV</p>
+            <a class="button" href="{{ url_for('ingredients') }}">View Ingredients table</a>
+        </article>
+    </div>
+</section>
+{% endblock %}
